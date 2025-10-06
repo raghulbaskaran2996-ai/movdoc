@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MOV DOC — The Movement Doctor</title>
+  <meta name="description" content="MOV DOC is a premium sports physiotherapy clinic + advanced training studio on OMR. Biomechanics-led care, 4,000 sq ft studio, world-class equipment, home visits, and movement lab." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#000; --fg:#fff; --muted:#9ca3af; --ink:#111; --soft:#f5f5f5; --max:1200px;
+      --accent:#ffffff; --brand:#000; --brandInv:#fff;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    .container{max-width:var(--max);margin:0 auto;padding:0 20px}
+    .brand{font-weight:900;letter-spacing:.06em}
+    .btn{display:inline-block;padding:14px 22px;border:1.5px solid #111;font-weight:600;border-radius:999px;transition:transform .2s ease,opacity .2s ease}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-white{background:#fff;color:#000;border-color:#fff}
+    .btn-dark{background:#000;color:#fff;border-color:#000}
+
+    /* Announcement bar */
+    .announce{background:#000;color:#fff}
+    .announce .wrap{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 12px}
+    .marquee{white-space:nowrap;overflow:hidden;position:relative}
+    .marquee span{display:inline-block;padding-left:100%;animation:marquee 16s linear infinite}
+    @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-100%)} }
+
+    /* Header */
+    header{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid #e5e7eb;backdrop-filter:saturate(1.2) blur(4px)}
+    header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+    nav a{margin-left:18px;font-weight:600}
+    .nav-cta{display:flex;align-items:center;gap:10px}
+
+    /* Page transition overlay */
+    .page-overlay{position:fixed;inset:0;background:#000;z-index:200;pointer-events:none;transform:scaleY(0);transform-origin:top;transition:transform .5s cubic-bezier(.6,.01,0,1)}
+    .page-overlay.active{transform:scaleY(1)}
+
+    /* Progress bar */
+    .progress{position:fixed;top:72px;left:0;height:3px;background:#000;width:0;z-index:70;transition:width .1s linear}
+
+    /* Hero */
+    .hero{background:var(--bg);color:var(--fg)}
+    .hero .wrap{min-height:72vh;display:grid;place-items:center;text-align:center;padding:90px 20px}
+    .title{font-size:clamp(40px, 12vw, 140px);line-height:.88;font-weight:900;letter-spacing:.05em;opacity:0;transform:translateY(20px);transition:opacity .6s ease, transform .6s ease}
+    .subtitle{margin-top:20px;font-size:clamp(16px,2.6vw,28px);color:#d1d5db;opacity:0;transform:translateY(20px);transition:opacity .6s ease .08s, transform .6s ease .08s}
+    .cta-row{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;opacity:0;transform:translateY(20px);transition:opacity .6s ease .16s, transform .6s ease .16s}
+    .title.visible,.subtitle.visible,.cta-row.visible{opacity:1;transform:translateY(0)}
+
+    /* Tagline inverted */
+    .tagline{background:#fff;color:#000;border-top:1px solid #eee;border-bottom:1px solid #eee}
+    .tagline .wrap{padding:28px 0;text-align:center}
+
+    /* Route containers */
+    main[data-route]{display:none;opacity:0;transform:translateY(8px);transition:opacity .5s ease, transform .5s ease}
+    main[data-route].active{display:block;opacity:1;transform:translateY(0)}
+
+    section{padding:72px 0}
+    h2{font-size:clamp(28px,4vw,44px);margin:0 0 14px 0;line-height:1.1}
+    p.lead{font-size:18px;color:#374151;margin:0 0 18px}
+    .grid{display:grid;gap:22px}
+    @media(min-width:900px){.grid-2{grid-template-columns:1fr 1fr}.grid-3{grid-template-columns:repeat(3,1fr)}.grid-4{grid-template-columns:repeat(4,1fr)}}
+    .card{border:1px solid #e5e7eb;border-radius:18px;padding:22px;background:#fff;transition:transform .25s ease}
+    .card:hover{transform:translateY(-2px)}
+    .chip{display:inline-block;padding:6px 12px;border:1px solid #111;border-radius:999px;font-size:14px;margin:6px 6px 0 0}
+    .blk{background:#000;color:#fff;border-radius:18px;padding:24px}
+
+    /* Reveal on scroll */
+    .reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.show{opacity:1;transform:translateY(0)}
+
+    /* Pricing */
+    .price-wrap{display:grid;gap:22px}
+    @media(min-width:1000px){.price-wrap{grid-template-columns:repeat(4,1fr)}}
+    .price{background:#000;color:#fff;border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;min-height:240px}
+    .price.alt{background:#111}
+    .price h3{margin:0 0 8px;font-size:22px}
+    .num{font-size:36px;font-weight:900;margin:4px 0}
+    .per{color:#d1d5db}
+    .save{margin-top:10px;font-size:14px;color:#a3e635}
+
+    /* Counters */
+    .counters{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}
+    @media(min-width:800px){.counters{grid-template-columns:repeat(4,1fr)}}
+    .counter{border:1px solid #e5e7eb;border-radius:16px;padding:18px;text-align:center}
+    .counter .n{font-size:40px;font-weight:900}
+
+    /* Gallery + Lightbox */
+    .gallery{display:grid;gap:14px}
+    @media(min-width:900px){.gallery{grid-template-columns:repeat(4,1fr)}}
+    .gal img{width:100%;height:260px;object-fit:cover;filter:grayscale(100%);border-radius:16px;border:1px solid #111;transform:scale(1);transition:filter .25s ease,transform .25s ease}
+    .gal img:hover{filter:grayscale(0%);transform:scale(1.02)}
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:150}
+    .lightbox img{max-width:90vw;max-height:80vh;border-radius:12px}
+
+    /* Testimonials slider */
+    .slider{position:relative;overflow:hidden}
+    .slides{display:flex;transition:transform .5s ease}
+    .slide{min-width:100%;padding:10px}
+    .dots{display:flex;gap:8px;justify-content:center;margin-top:10px}
+    .dot{width:10px;height:10px;border-radius:50%;border:1px solid #111}
+    .dot.active{background:#111}
+
+    /* FAQ */
+    .faq .q{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:700}
+    .faq .a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+    .faq .item{border-bottom:1px solid #e5e7eb;padding:14px 0}
+
+    /* Contact */
+    .contact{background:#000;color:#fff}
+    .contact .box{display:grid;gap:16px;align-items:center}
+    @media(min-width:900px){.contact .box{grid-template-columns:3fr 2fr}}
+    .hotline{font-size:clamp(24px,4vw,38px);font-weight:900;letter-spacing:.02em}
+    .pill{display:inline-block;border:1.5px solid #fff;border-radius:999px;padding:10px 16px;margin:6px 8px 0 0}
+
+    /* Careers form */
+    .form input,.form textarea, .form select{width:100%;padding:12px 14px;border:1px solid #d1d5db;border-radius:12px;font:inherit}
+    .form label{font-weight:700}
+    .form .row{display:grid;gap:12px}
+    @media(min-width:900px){.form .row{grid-template-columns:1fr 1fr}}
+
+    /* Footer */
+    footer{padding:30px 0;border-top:1px solid #e5e7eb;background:#fff;color:#111}
+    .small{font-size:14px;color:#6b7280}
+
+    /* Floating WhatsApp */
+    .fab{position:fixed;right:18px;bottom:18px;background:#000;color:#fff;border:1px solid #fff;padding:14px 16px;border-radius:999px;z-index:120;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+  </style>
+</head>
+<body>
+  <!-- Page transition overlay -->
+  <div class="page-overlay" id="pageOverlay"></div>
+
+  <!-- Announcement bar -->
+  <div class="announce">
+    <div class="wrap container marquee" aria-live="polite">
+      <span>Grand Opening Offers • Transparent Pricing • Movement-First Care • Home Visits • Elite Athlete Analysis • Follow @movdoc • Call +91 93630 20996 &nbsp;•&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container wrap">
+      <div class="brand">MOV DOC</div>
+      <nav aria-label="Primary">
+        <a href="#home" data-link>Home</a>
+        <a href="#about" data-link>About</a>
+        <a href="#services" data-link>Services</a>
+        <a href="#membership" data-link>Membership</a>
+        <a href="#team" data-link>Team</a>
+        <a href="#gallery" data-link>Gallery</a>
+        <a href="#faq" data-link>FAQ</a>
+        <a href="#careers" data-link>Careers</a>
+        <a href="#contact" data-link>Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-dark" href="https://wa.me/919363020996" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="progress" id="progress"></div>
+  </header>
+
+  <!-- HOME -->
+  <main data-route="home" id="home">
+    <section class="hero">
+      <div class="wrap container">
+        <div>
+          <div class="title" id="heroTitle">MOV DOC</div>
+          <p class="subtitle" id="heroSub">Premium Sports Physiotherapy + Advanced Training Studio</p>
+          <div class="cta-row" id="heroCtas">
+            <a class="btn btn-white" href="#membership" data-link>View Pricing</a>
+            <a class="btn btn-dark" href="#contact" data-link>WhatsApp / Call Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tagline">
+      <div class="wrap container"><strong>The Movement Doctor</strong> — biomechanics-led care to fix the root cause, not just the pain.</div>
+    </div>
+
+    <section>
+      <div class="container grid grid-2">
+        <div class="reveal">
+          <h2>Who We Are</h2>
+          <p class="lead">We’re not an ordinary physio clinic or a typical gym. MOV DOC blends world-class physiotherapy with a spacious, high-performance training studio.</p>
+          <p class="lead">From age 5 to 70+, we restore pain‑free movement, resolve dysfunctions, and build lifelong capacity. We also support recovery with evidence‑based nutrition.</p>
+          <div>
+            <span class="chip">Biomechanics-Led Rehab</span>
+            <span class="chip">Root-Cause Diagnosis</span>
+            <span class="chip">World-Class Equipment</span>
+            <span class="chip">Home-Visit Physiotherapy</span>
+            <span class="chip">Nutrition Support</span>
+          </div>
+          <br/>
+          <div class="card">
+            <p>• 4,000 sq ft workout floor (centralized AC) for 50+ people</p>
+            <p>• Ground-floor access, 15+ car parking, wheelchair-friendly</p>
+            <p>• OMR (near Thoraipakkam), easy from Velachery & ECR Link Road</p>
+          </div>
+        </div>
+        <div class="blk reveal">
+          <h3 style="margin-top:0">What Makes Us Different</h3>
+          <ul>
+            <li>Movement-first care: we fix the source, not mask symptoms.</li>
+            <li>Advanced sports rehab for everyday movers and elite athletes.</li>
+            <li>Movement Analysis Lab (roadmap): Kinovea video analysis.</li>
+            <li>Strict technique supervision by sports physiotherapists.</li>
+            <li>Transparent, affordable membership plans.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="counters">
+          <div class="counter reveal"><div class="n" data-count="4000">0</div><div class="muted">Sq. ft Studio</div></div>
+          <div class="counter reveal"><div class="n" data-count="50">0</div><div class="muted">Concurrent Members</div></div>
+          <div class="counter reveal"><div class="n" data-count="15">0</div><div class="muted">Parking Slots</div></div>
+          <div class="counter reveal"><div class="n" data-count="100">0</div><div class="muted">% Movement-First</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ABOUT -->
+  <main data-route="about" id="about">
+    <section>
+      <div class="container grid grid-2">
+        <div>
+          <h2>About MOV DOC</h2>
+          <p class="lead">We curate the best equipment across the world and pair it with science-driven physiotherapy. Our mission is to restore and elevate movement for everyone — kids, adults, seniors, and athletes.</p>
+          <div class="card"><strong>Vision:</strong> Make pain‑free, optimal movement a lifestyle in OMR and beyond.</div>
+          <div class="card"><strong>Mission:</strong> Diagnose the root cause, treat from the ground up, and build resilient movement with measurable progress.</div>
+        </div>
+        <div class="gallery">
+          <a class="gal" href="#"><img src="https://images.unsplash.com/photo-1558611848-73f7eb4001a1?q=80&w=1600&auto=format&fit=crop" alt="Machines"></a>
+          <a class="gal" href="#"><img src="https://images.unsplash.com/photo-1579758629938-03607ccdbaba?q=80&w=1600&auto=format&fit=crop" alt="Functional"></a>
+          <a class="gal" href="#"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1600&auto=format&fit=crop" alt="Women"></a>
+          <a class="gal" href="#"><img src="https://images.unsplash.com/photo-1541534401786-2077eed87a72?q=80&w=1600&auto=format&fit=crop" alt="Cardio"></a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2>Testimonials</h2>
+        <div class="slider" id="slider">
+          <div class="slides" id="slides">
+            <div class="slide"><div class="card">“Pain gone in 6 weeks. Their movement-first approach is different — and it works.” — <strong>Vikram, Runner</strong></div></div>
+            <div class="slide"><div class="card">“Love the studio vibe. Clean, spacious, and every session is supervised.” — <strong>Aishwarya, Designer</strong></div></div>
+            <div class="slide"><div class="card">“They fixed the cause, not just the pain. Back to training confidently.” — <strong>Harish, Badminton</strong></div></div>
+          </div>
+          <div class="dots" id="dots"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SERVICES -->
+  <main data-route="services" id="services">
+    <section>
+      <div class="container">
+        <h2>Services</h2>
+        <div class="grid grid-3">
+          <div class="card"><h3>Sports Physiotherapy</h3><p class="muted">Assessment, manual therapy, corrective exercise, return‑to‑sport.</p></div>
+          <div class="card"><h3>Advanced Rehab Studio</h3><p class="muted">Global-grade strength & rehab tools for pain‑free performance.</p></div>
+          <div class="card"><h3>Home Visits</h3><p class="muted">Post‑surgery care, mobility training, and guided recovery at home.</p></div>
+          <div class="card"><h3>Movement & Gait Screening</h3><p class="muted">Detect dysfunction early and build resilient patterns.</p></div>
+          <div class="card"><h3>Nutrition Support</h3><p class="muted">Recovery and performance guidance.</p></div>
+          <div class="card"><h3>Elite Athlete Analysis</h3><p class="muted">Kinovea video analysis for patterns & risk insights.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MEMBERSHIP -->
+  <main data-route="membership" id="membership">
+    <section>
+      <div class="container">
+        <h2>Membership & Pricing</h2>
+        <p class="lead">Base rate: <strong>₹3,000 / month</strong>. Multi‑month plans include automatic discounts.</p>
+        <div class="price-wrap">
+          <div class="price"><div><h3>Monthly</h3><div class="num">₹<span id="p1">3000</span></div><div class="per">Per Month</div></div><a class="btn btn-white" href="#contact" data-link>Start Monthly</a></div>
+          <div class="price alt"><div><h3>Quarterly (3)</h3><div class="num">₹<span id="p2">—</span></div><div class="per">₹<span id="p2pm">—</span> / month</div><div class="save">Save 25%</div></div><a class="btn btn-white" href="#contact" data-link>Start Quarterly</a></div>
+          <div class="price"><div><h3>Half‑Yearly (6)</h3><div class="num">₹<span id="p3">—</span></div><div class="per">₹<span id="p3pm">—</span> / month</div><div class="save">Save 35%</div></div><a class="btn btn-white" href="#contact" data-link>Start Half‑Yearly</a></div>
+          <div class="price alt"><div><h3>Annual (12)</h3><div class="num">₹<span id="p4">—</span></div><div class="per">₹<span id="p4pm">—</span> / month</div><div class="save">Save 45% — best value</div></div><a class="btn btn-white" href="#contact" data-link>Start Annual</a></div>
+        </div>
+        <br/>
+        <div class="card">Quarterly = 3 × ₹3,000 with 25% off • Half‑Yearly = 6 × ₹3,000 with 35% off • Annual = 12 × ₹3,000 with 45% off.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- TEAM -->
+  <main data-route="team" id="team">
+    <section>
+      <div class="container">
+        <h2>Our Team</h2>
+        <div class="grid grid-3">
+          <div class="card"><strong>Dr. Raghul Baskaran, PT</strong><p class="muted">Sports Physiotherapist & Founder. Biomechanics, performance, injury prevention.</p></div>
+          <div class="card"><strong>Senior Physio</strong><p class="muted">Manual therapy, post‑operative rehab, geriatric care.</p></div>
+          <div class="card"><strong>Strength Coach</strong><p class="muted">Technique supervision, training plans, return‑to‑sport.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- GALLERY -->
+  <main data-route="gallery" id="gallery">
+    <section>
+      <div class="container">
+        <h2>Studio & Training</h2>
+        <p class="lead">Hover to reveal color • Click to view</p>
+        <div class="gallery" id="galGrid">
+          <a class="gal" href="#"><img src="https://images.unsplash.com/photo-1571907480495-3a7c4d6ab1b5?q=80&w=1600&auto=format&fit=crop" alt="Squat"></a>
+          <a class="gal" href="#"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1600&auto=format&fit=crop" alt="Women"></a>
+          <a class="gal" href="#"><img src="https://images.unsplash.com/photo-1579758629938-03607ccdbaba?q=80&w=1600&auto=format&fit=crop" alt="Functional"></a>
+          <a class="gal" href="#"><img src="https://images.unsplash.com/photo-1584467735871-2a0a44c0d6b6?q=80&w=1600&auto=format&fit=crop" alt="Assessment"></a>
+          <a class="gal" href="#"><img src="https://images.unsplash.com/photo-1558611848-73f7eb4001a1?q=80&w=1600&auto=format&fit=crop" alt="Machines"></a>
+          <a class="gal" href="#"><img src="https://images.unsplash.com/photo-1546484959-f9a53db495cc?q=80&w=1600&auto=format&fit=crop" alt="Mobility"></a>
+          <a class="gal" href="#"><img src="https://images.unsplash.com/photo-1541534401786-2077eed87a72?q=80&w=1600&auto=format&fit=crop" alt="Cardio"></a>
+          <a class="gal" href="#"><img src="https://images.unsplash.com/photo-1554284126-aa88f22d8b74?q=80&w=1600&auto=format&fit=crop" alt="Recovery"></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FAQ -->
+  <main data-route="faq" id="faq">
+    <section>
+      <div class="container faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="item">
+          <div class="q">Is MOV DOC a gym or a clinic? <span>+</span></div>
+          <div class="a"><p>Both — a biomechanics‑led physiotherapy clinic integrated with a premium training studio.</p></div>
+        </div>
+        <div class="item">
+          <div class="q">Do you offer home visits? <span>+</span></div>
+          <div class="a"><p>Yes. Our physiotherapists can visit your home for post‑operative and mobility care.</p></div>
+        </div>
+        <div class="item">
+          <div class="q">Do I need a trial before subscribing? <span>+</span></div>
+          <div class="a"><p>We welcome trial visits. Meet the team, see the space, and decide comfortably.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CAREERS -->
+  <main data-route="careers" id="careers">
+    <section>
+      <div class="container">
+        <h2>Careers at MOV DOC</h2>
+        <p class="lead">We’re hiring physiotherapists, strength coaches, and front‑desk stars.</p>
+        <form class="form card" onsubmit="event.preventDefault(); alert('Thanks! We\'ll reach out soon.'); this.reset();">
+          <div class="row">
+            <div>
+              <label for="name">Full Name</label>
+              <input id="name" required placeholder="Your name" />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" type="email" required placeholder="you@example.com" />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="role">Role</label>
+              <select id="role" required>
+                <option value="Physiotherapist">Physiotherapist</option>
+                <option value="Strength Coach">Strength Coach</option>
+                <option value="Front Desk">Front Desk</option>
+              </select>
+            </div>
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" required placeholder="+91 ..." />
+            </div>
+          </div>
+          <div>
+            <label for="msg">Why do you want to join?</label>
+            <textarea id="msg" rows="4" placeholder="Tell us in 2–3 lines"></textarea>
+          </div>
+          <div style="margin-top:12px"><button class="btn btn-dark" type="submit">Submit Application</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONTACT -->
+  <main data-route="contact" id="contact">
+    <section class="contact">
+      <div class="container box">
+        <div>
+          <div class="kicker">Talk to Us</div>
+          <div class="hotline">WhatsApp / Call: <a style="color:#fff;text-decoration:underline" href="tel:+919363020996"><strong>+91 93630 20996</strong></a></div>
+          <p class="muted">Tap to WhatsApp or follow our Instagram for updates and offers.</p>
+          <div>
+            <a class="pill" href="https://wa.me/919363020996" target="_blank" rel="noopener">Open WhatsApp</a>
+            <a class="pill" href="https://instagram.com/movdoc" target="_blank" rel="noopener">@movdoc</a>
+          </div>
+        </div>
+        <div class="card" style="background:#fff;color:#111">
+          <h3 style="margin-top:0">Visit the Studio</h3>
+          <p>OMR • Near Thoraipakkam • Easy access from Velachery & ECR Link Road</p>
+          <p>Ground-floor entry • Wheelchair-friendly • 15+ car parking</p>
+          <p class="muted" style="margin-top:8px">Open daily • Supervised training • Trial visits welcome before subscribing.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
+      <div class="brand">MOV DOC</div>
+      <div class="small">© <span id="yr"></span> MOV DOC. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a class="fab" href="https://wa.me/919363020996" target="_blank" rel="noopener">Chat on WhatsApp</a>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox"><img alt="preview"/></div>
+
+  <script>
+    // Pricing calculations
+    const BASE = 3000; const q=0.25, h=0.35, a=0.45;
+    const quarterlyTotal = Math.round((BASE*3)*(1-q));
+    const halfTotal = Math.round((BASE*6)*(1-h));
+    const annualTotal = Math.round((BASE*12)*(1-a));
+    const quarterlyPM = Math.round(quarterlyTotal/3);
+    const halfPM = Math.round(halfTotal/6);
+    const annualPM = Math.round(annualTotal/12);
+    const setTxt = (id, v)=>{const el=document.getElementById(id); if(el) el.textContent=v.toLocaleString('en-IN');};
+    setTxt('p1', BASE); setTxt('p2', quarterlyTotal); setTxt('p2pm', quarterlyPM); setTxt('p3', halfTotal); setTxt('p3pm', halfPM); setTxt('p4', annualTotal); setTxt('p4pm', annualPM);
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Simple router for "pages" via hash
+    const routes = Array.from(document.querySelectorAll('main[data-route]'));
+    const overlay = document.getElementById('pageOverlay');
+    function showRoute(hash){
+      const r = (hash||'#home').replace('#','');
+      routes.forEach(m=>m.classList.remove('active'));
+      const el = document.getElementById(r) || document.getElementById('home');
+      overlay.classList.add('active');
+      setTimeout(()=>{ el.classList.add('active'); overlay.classList.remove('active'); window.scrollTo({top:0,behavior:'instant'}); }, 350);
+    }
+    window.addEventListener('hashchange', ()=>showRoute(location.hash));
+    showRoute(location.hash);
+
+    // Scroll progress bar
+    const prog = document.getElementById('progress');
+    window.addEventListener('scroll', ()=>{
+      const h = document.documentElement; const sc = h.scrollTop; const dh = h.scrollHeight - h.clientHeight; prog.style.width = (sc/dh*100)+"%";
+    });
+
+    // Reveal on scroll (IntersectionObserver)
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} });
+    }, {threshold:.15});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    // Hero staged reveal
+    const heroEls = ['heroTitle','heroSub','heroCtas'].map(id=>document.getElementById(id));
+    setTimeout(()=>heroEls.forEach(el=>el.classList.add('visible')), 200);
+
+    // Testimonials slider
+    const slides = document.getElementById('slides');
+    const dotsWrap = document.getElementById('dots');
+    if(slides && dotsWrap){
+      const total = slides.children.length; let idx = 0;
+      for(let i=0;i<total;i++){ const d=document.createElement('div'); d.className='dot'+(i===0?' active':''); d.addEventListener('click',()=>go(i)); dotsWrap.appendChild(d); }
+      function go(i){ idx=i; slides.style.transform = `translateX(-${i*100}%)`; dotsWrap.querySelectorAll('.dot').forEach((d,k)=>d.classList.toggle('active',k===i)); }
+      setInterval(()=>go((idx+1)%total), 4500);
+    }
+
+    // Lightbox
+    const lb = document.getElementById('lightbox');
+    const lbImg = lb.querySelector('img');
+    document.querySelectorAll('.gal img').forEach(img=>{
+      img.addEventListener('click', (e)=>{ e.preventDefault(); lbImg.src=img.src; lb.style.display='flex'; });
+    });
+    lb.addEventListener('click', ()=>{ lb.style.display='none'; lbImg.src=''; });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq .item').forEach(it=>{
+      const q = it.querySelector('.q'); const a = it.querySelector('.a');
+      q.addEventListener('click', ()=>{ a.style.maxHeight = a.style.maxHeight ? null : a.scrollHeight + 'px'; });
+    });
+
+    // Animated counters
+    function animateCounter(el){
+      const target = +el.getAttribute('data-count'); let n = 0; const step = Math.ceil(target/60);
+      const int = setInterval(()=>{ n+=step; if(n>=target){ n=target; clearInterval(int);} el.textContent = n.toLocaleString('en-IN'); }, 16);
+    }
+    document.querySelectorAll('.counter .n').forEach(animateCounter);
+  </script>
+</body>
+</html>
